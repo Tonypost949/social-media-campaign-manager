@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignalRise | Activist & Journalist Campaign Manager</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2L2 22h20L12 2zm0 3.99L18.8 19H5.2L12 5.99zM11 16h2v2h-2zm0-6h2v4h-2z" />
+                    </svg>
+                </div>
+                <h1 class="logo-text">SignalRise</h1>
+            </div>
+            
+            <nav>
+                <ul class="nav-links">
+                    <li>
+                        <a class="nav-item active" data-target="page-dashboard">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="3" y="3" width="7" height="9" rx="1" />
+                                <rect x="14" y="3" width="7" height="5" rx="1" />
+                                <rect x="14" y="12" width="7" height="9" rx="1" />
+                                <rect x="3" y="16" width="7" height="5" rx="1" />
+                            </svg>
+                            Dashboard
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-item" data-target="page-targets">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+                                <circle cx="9" cy="7" r="4" />
+                                <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                            </svg>
+                            Target Directory
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-item" data-target="page-campaigns">
+                            <svg viewBox="0 0 24 24">
+                                <polygon points="5 3 19 12 5 21 5 3" />
+                            </svg>
+                            Campaigns
+                        </a>
+                    </li>
+                    <li>
+                        <a class="nav-item" data-target="page-settings">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="3" />
+                                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                            </svg>
+                            API Credentials
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <span class="status-dot"></span>
+                    <span>Outreach Node: ONLINE</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Workspace -->
+        <main class="main-content">
+            
+            <!-- 1. DASHBOARD PAGE -->
+            <section id="page-dashboard" class="page active">
+                <header class="page-header">
+                    <h2 class="page-title">Overview Dashboard</h2>
+                    <p class="page-subtitle">Monitored metrics and messaging delivery channels for advocacy programs.</p>
+                </header>
+
+                <!-- Stats widgets -->
+                <div class="stats-grid">
+                    <div class="stat-card cyan">
+                        <div class="stat-header">
+                            <span>Total Campaigns</span>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3" /></svg>
+                            </div>
+                        </div>
+                        <div id="stat-campaigns-count" class="stat-value">0</div>
+                        <div class="stat-trend trend-up">
+                            <span>▲ Active operations</span>
+                        </div>
+                    </div>
+                    <div class="stat-card emerald">
+                        <div class="stat-header">
+                            <span>Dispatched Messages</span>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24"><polyline points="22 2 11 13 22 22 22 2 11 13 2 13" /></svg>
+                            </div>
+                        </div>
+                        <div id="stat-sent-count" class="stat-value">0</div>
+                        <div class="stat-trend trend-up">
+                            <span id="stat-sent-success-rate">100% Success rate</span>
+                        </div>
+                    </div>
+                    <div class="stat-card amber">
+                        <div class="stat-header">
+                            <span>Tracked Targets</span>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /></svg>
+                            </div>
+                        </div>
+                        <div id="stat-targets-count" class="stat-value">0</div>
+                        <div class="stat-trend">
+                            <span id="stat-reached-estimate">0 Active reach sum</span>
+                        </div>
+                    </div>
+                    <div class="stat-card rose">
+                        <div class="stat-header">
+                            <span>Active Tunnels</span>
+                            <div class="stat-icon">
+                                <svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="8" rx="2" /><rect x="2" y="14" width="20" height="8" rx="2" /></svg>
+                            </div>
+                        </div>
+                        <div id="stat-tunnels-count" class="stat-value">6 / 6</div>
+                        <div class="stat-trend trend-up">
+                            <span>▲ Connected nodes</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Graphic Analytics -->
+                <div class="analytics-section">
+                    <!-- Target Distribution Chart (Bar Chart) -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Target Density per Platform</h3>
+                            <span class="badge active" style="font-size:0.7rem">REAL-TIME</span>
+                        </div>
+                        <div class="chart-container" id="bar-chart-container">
+                            <!-- Populated dynamically via JS -->
+                        </div>
+                    </div>
+
+                    <!-- Persona breakdown (Ring Chart) -->
+                    <div class="panel">
+                        <div class="panel-header">
+                            <h3 class="panel-title">Persona Composition</h3>
+                        </div>
+                        <div class="pie-container">
+                            <div style="position: relative; display: flex; align-items: center; justify-content: center;">
+                                <svg width="160" height="160" class="svg-ring-chart">
+                                    <circle class="svg-ring-background" cx="80" cy="80" r="65" />
+                                    <circle class="svg-ring-foreground" id="pie-foreground-ring" cx="80" cy="80" r="65" stroke-dasharray="408" stroke-dashoffset="0" />
+                                </svg>
+                                <div class="pie-text">
+                                    <div id="pie-center-percentage" class="pie-center-value">0%</div>
+                                    <div class="pie-center-label">Activist</div>
+                                </div>
+                            </div>
+                            <div class="pie-legend" id="pie-legend-items">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Campaigns Panel -->
+                <div class="panel">
+                    <div class="panel-header">
+                        <h3 class="panel-title">Active & Recent Campaigns</h3>
+                        <button class="btn btn-secondary" onclick="appRouter('page-campaigns')">Manage Campaigns</button>
+                    </div>
+                    <div class="history-list" id="dashboard-recent-campaigns">
+                        <!-- Filled dynamically -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2. TARGET DIRECTORY PAGE -->
+            <section id="page-targets" class="page">
+                <header class="page-header">
+                    <h2 class="page-title">Target Directory</h2>
+                    <p class="page-subtitle">Manage outreach profiles, roles, connection channels, and messaging records.</p>
+                </header>
+
+                <div class="panel">
+                    <!-- Filters and Search Toolbar -->
+                    <div class="toolbar">
+                        <div class="search-input-wrapper">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="11" cy="11" r="8" />
+                                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+                            </svg>
+                            <input type="text" id="target-search-bar" class="input-field" placeholder="Search targets by name, handle, or bio...">
+                        </div>
+                        
+                        <div class="filter-group">
+                            <select id="filter-persona" class="select-field">
+                                <option value="">All Personas</option>
+                                <option value="Activist">Activist</option>
+                                <option value="Investigative Journalist">Investigative Journalist</option>
+                                <option value="Non-profit">Non-profit</option>
+                                <option value="Lawyer">Lawyer</option>
+                                <option value="Protester">Protester</option>
+                            </select>
+                            
+                            <select id="filter-platform" class="select-field">
+                                <option value="">All Platforms</option>
+                                <option value="Facebook">Facebook</option>
+                                <option value="Instagram">Instagram</option>
+                                <option value="Threads">Threads</option>
+                                <option value="X">X (Twitter)</option>
+                                <option value="Reddit">Reddit</option>
+                                <option value="TikTok">TikTok</option>
+                            </select>
+
+                            <button class="btn" id="open-add-target-btn">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19" /><line x1="5" y1="12" x2="19" y2="12" /></svg>
+                                Add Profile
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Target table view -->
+                    <div class="table-container">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Identity</th>
+                                    <th>Role / Persona</th>
+                                    <th>Social Media Channel</th>
+                                    <th>Est. Reach</th>
+                                    <th>Broadcast Status</th>
+                                    <th style="text-align: right;">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="target-table-body">
+                                <!-- Loaded dynamically via app.js -->
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Footer of targets -->
+                    <div class="table-footer">
+                        <div id="target-table-info">Showing 0 of 0 entries</div>
+                        <div class="filter-group">
+                            <button class="btn btn-secondary" style="padding: 0.5rem 1rem;" id="csv-export-btn">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+                                Export CSV
+                            </button>
+                            <label class="btn btn-secondary" style="padding: 0.5rem 1rem; cursor: pointer;">
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
+                                Import CSV
+                                <input type="file" id="csv-import-file" style="display: none;" accept=".csv">
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3. CAMPAIGNS PAGE -->
+            <section id="page-campaigns" class="page">
+                <header class="page-header">
+                    <h2 class="page-title">Outreach Campaigns</h2>
+                    <p class="page-subtitle">Deploy advocacy outreach schedules, parse message templates, and track delivery pipelines.</p>
+                </header>
+
+                <div class="campaign-layout">
+                    <!-- Left: Builder and list -->
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div class="panel">
+                            <h3 class="panel-title" style="margin-bottom: 1.25rem;">New Outreach Campaign</h3>
+                            
+                            <form id="new-campaign-form">
+                                <div class="form-group">
+                                    <label class="form-label" for="camp-name">Campaign Name</label>
+                                    <input type="text" id="camp-name" class="input-field" placeholder="e.g. Environmental Justice Alert" required style="padding-left:1rem">
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Target Audience Roles</label>
+                                    <div class="pill-grid">
+                                        <input type="checkbox" id="role-activist" class="pill-checkbox" value="Activist" checked>
+                                        <label for="role-activist" class="pill-label">Activist</label>
+                                        
+                                        <input type="checkbox" id="role-journalist" class="pill-checkbox" value="Investigative Journalist" checked>
+                                        <label for="role-journalist" class="pill-label">Investigative Journalist</label>
+                                        
+                                        <input type="checkbox" id="role-nonprofit" class="pill-checkbox" value="Non-profit">
+                                        <label for="role-nonprofit" class="pill-label">Non-profit</label>
+                                        
+                                        <input type="checkbox" id="role-lawyer" class="pill-checkbox" value="Lawyer">
+                                        <label for="role-lawyer" class="pill-label">Lawyer</label>
+                                        
+                                        <input type="checkbox" id="role-protester" class="pill-checkbox" value="Protester">
+                                        <label for="role-protester" class="pill-label">Protester</label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Channels Platforms</label>
+                                    <div class="pill-grid">
+                                        <input type="checkbox" id="platform-fb" class="pill-checkbox" value="Facebook" checked>
+                                        <label for="platform-fb" class="pill-label">Facebook</label>
+                                        
+                                        <input type="checkbox" id="platform-ig" class="pill-checkbox" value="Instagram" checked>
+                                        <label for="platform-ig" class="pill-label">Instagram</label>
+                                        
+                                        <input type="checkbox" id="platform-threads" class="pill-checkbox" value="Threads">
+                                        <label for="platform-threads" class="pill-label">Threads</label>
+                                        
+                                        <input type="checkbox" id="platform-x" class="pill-checkbox" value="X" checked>
+                                        <label for="platform-x" class="pill-label">X (Twitter)</label>
+                                        
+                                        <input type="checkbox" id="platform-reddit" class="pill-checkbox" value="Reddit" checked>
+                                        <label for="platform-reddit" class="pill-label">Reddit</label>
+                                        
+                                        <input type="checkbox" id="platform-tiktok" class="pill-checkbox" value="TikTok">
+                                        <label for="platform-tiktok" class="pill-label">TikTok</label>
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <div style="display:flex; justify-content:space-between; align-items:center;">
+                                        <label class="form-label">Message Content Template</label>
+                                    </div>
+                                    <textarea id="camp-template" class="textarea-field" placeholder="Enter message draft here. Dynamic replacement tokens available below..." required></textarea>
+                                    <div class="template-tokens">
+                                        <span class="form-desc" style="display:block; width:100%">Click token to insert:</span>
+                                        <button type="button" class="token-btn" data-token="{name}">{name}</button>
+                                        <button type="button" class="token-btn" data-token="{username}">{username}</button>
+                                        <button type="button" class="token-btn" data-token="{role}">{role}</button>
+                                        <button type="button" class="token-btn" data-token="{platform}">{platform}</button>
+                                    </div>
+                                </div>
+
+                                <div style="display: flex; gap: 0.75rem; margin-top: 1.5rem;">
+                                    <button type="submit" class="btn" style="flex: 1;">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
+                                        Save Draft
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Right: Execution Engine Terminal -->
+                    <div style="display: flex; flex-direction: column; gap: 1.5rem;">
+                        <div class="terminal-window">
+                            <div class="terminal-header">
+                                <div class="terminal-buttons">
+                                    <div class="terminal-dot close"></div>
+                                    <div class="terminal-dot minimize"></div>
+                                    <div class="terminal-dot maximize"></div>
+                                </div>
+                                <div class="terminal-title" id="terminal-campaign-name">Outreach Execution Node</div>
+                                <div class="terminal-speed-control">
+                                    <select id="sim-speed-select" class="select-field" style="padding: 0.25rem 0.5rem; font-size: 0.75rem; border-radius: 6px;">
+                                        <option value="1">1x Speed</option>
+                                        <option value="2">2x Speed</option>
+                                        <option value="4">4x Speed (Turbo)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="terminal-body" id="campaign-console-logs">
+                                <div class="log-line"><span class="prefix-system">[System]</span> Terminal initialized. Ready for deployment.</div>
+                                <span class="terminal-cursor"></span>
+                            </div>
+                            <div class="campaign-run-bar">
+                                <div class="progress-tracker">
+                                    <div class="progress-bar-container">
+                                        <div class="progress-bar-fill" id="run-progress-fill"></div>
+                                    </div>
+                                    <div class="progress-details">
+                                        <span id="run-progress-text">Progress: 0 / 0</span>
+                                        <span>
+                                            <span class="success-tally" id="run-success-count">0</span> Succeeded | 
+                                            <span class="fail-tally" id="run-fail-count">0</span> Failed
+                                        </span>
+                                    </div>
+                                </div>
+                                <div style="display: flex; gap: 0.5rem;">
+                                    <button class="btn btn-danger btn-icon-only" id="stop-campaign-btn" disabled title="Halt transmission stream">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="4" width="16" height="16" rx="2" /></svg>
+                                    </button>
+                                    <button class="btn btn-icon-only" id="run-campaign-btn" disabled title="Start transmission stream">
+                                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3" /></svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Configured Campaign Logs List -->
+                        <div class="panel">
+                            <h3 class="panel-title" style="margin-bottom: 1rem;">Saved Campaigns</h3>
+                            <div class="history-list" id="campaigns-history-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4. SETTINGS/API CREDENTIALS PAGE -->
+            <section id="page-settings" class="page">
+                <header class="page-header">
+                    <h2 class="page-title">Channel Node Configuration</h2>
+                    <p class="page-subtitle">Configure authorization keys, connection end-points, and API credentials for targeted platforms.</p>
+                </header>
+
+                <div class="warning-box">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                        <line x1="12" y1="9" x2="12" y2="13" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    <div>
+                        <strong>Connection Sandboxing Notice:</strong> Credentials entered here are stubs utilized to simulate authenticated connections. To protect account safety, credentials are stored purely within your local browser storage and are never uploaded. Disabling a channel here will force the queue to bypass those platforms.
+                    </div>
+                </div>
+
+                <form id="settings-credentials-form">
+                    <div class="settings-grid">
+                        <!-- Facebook/Instagram -->
+                        <div class="channel-config-card">
+                            <div class="channel-config-header">
+                                <div class="channel-brand facebook">Facebook Graph API</div>
+                                <label class="switch-label">
+                                    <input type="checkbox" id="set-fb-enabled" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0">
+                                <label class="form-label" style="font-size:0.75rem">Page Access Token</label>
+                                <input type="password" id="set-fb-token" class="input-field" placeholder="EAAH..." style="padding-left:1rem; font-size:0.8rem">
+                            </div>
+                        </div>
+
+                        <div class="channel-config-card">
+                            <div class="channel-config-header">
+                                <div class="channel-brand instagram">Instagram Graph API</div>
+                                <label class="switch-label">
+                                    <input type="checkbox" id="set-ig-enabled" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0">
+                                <label class="form-label" style="font-size:0.75rem">Instagram Business Account ID</label>
+                                <input type="password" id="set-ig-id" class="input-field" placeholder="1784..." style="padding-left:1rem; font-size:0.8rem">
+                            </div>
+                        </div>
+
+                        <!-- Threads/X -->
+                        <div class="channel-config-card">
+                            <div class="channel-config-header">
+                                <div class="channel-brand threads">Threads API</div>
+                                <label class="switch-label">
+                                    <input type="checkbox" id="set-threads-enabled" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0">
+                                <label class="form-label" style="font-size:0.75rem">Threads Access Key</label>
+                                <input type="password" id="set-threads-token" class="input-field" placeholder="TH_..." style="padding-left:1rem; font-size:0.8rem">
+                            </div>
+                        </div>
+
+                        <div class="channel-config-card">
+                            <div class="channel-config-header">
+                                <div class="channel-brand x">X Developer API</div>
+                                <label class="switch-label">
+                                    <input type="checkbox" id="set-x-enabled" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0">
+                                <label class="form-label" style="font-size:0.75rem">Bearer Token / OAuth 2.0 Client</label>
+                                <input type="password" id="set-x-token" class="input-field" placeholder="AAAAAAAAAAAAAAAAAAAA..." style="padding-left:1rem; font-size:0.8rem">
+                            </div>
+                        </div>
+
+                        <!-- Reddit/TikTok -->
+                        <div class="channel-config-card">
+                            <div class="channel-config-header">
+                                <div class="channel-brand reddit">Reddit Script App API</div>
+                                <label class="switch-label">
+                                    <input type="checkbox" id="set-reddit-enabled" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0">
+                                <label class="form-label" style="font-size:0.75rem">Client ID & Secret Key</label>
+                                <input type="password" id="set-reddit-token" class="input-field" placeholder="Reddit Secret Token" style="padding-left:1rem; font-size:0.8rem">
+                            </div>
+                        </div>
+
+                        <div class="channel-config-card">
+                            <div class="channel-config-header">
+                                <div class="channel-brand tiktok">TikTok Commercial API</div>
+                                <label class="switch-label">
+                                    <input type="checkbox" id="set-tiktok-enabled" checked>
+                                    <span class="switch-slider"></span>
+                                </label>
+                            </div>
+                            <div class="form-group" style="margin-bottom:0">
+                                <label class="form-label" style="font-size:0.75rem">Client Access Key</label>
+                                <input type="password" id="set-tiktok-token" class="input-field" placeholder="tt_..." style="padding-left:1rem; font-size:0.8rem">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 2rem; display: flex; justify-content: flex-end; gap: 1rem;">
+                        <button type="button" class="btn btn-secondary" id="test-connections-btn">Test Configurations</button>
+                        <button type="submit" class="btn">Save Configurations</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL WINDOW: Add Target Profile -->
+    <div class="modal-overlay" id="add-target-modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title">Register Target Profile</h3>
+                <button class="close-modal-btn" id="close-add-target-modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+                </button>
+            </div>
+            <form id="add-target-form">
+                <div class="form-group">
+                    <label class="form-label" for="tgt-name">Full Name / Org Title</label>
+                    <input type="text" id="tgt-name" class="input-field" placeholder="e.g. Jane Doe" required style="padding-left:1rem">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="tgt-username">Platform Account Handle</label>
+                    <input type="text" id="tgt-username" class="input-field" placeholder="e.g. u/jane_reports or @jane_lawyer" required style="padding-left:1rem">
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="tgt-role">Role / Persona</label>
+                        <select id="tgt-role" class="select-field" style="width: 100%;">
+                            <option value="Activist">Activist</option>
+                            <option value="Investigative Journalist">Investigative Journalist</option>
+                            <option value="Non-profit">Non-profit</option>
+                            <option value="Lawyer">Lawyer</option>
+                            <option value="Protester">Protester</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="tgt-platform">Target Social Media</label>
+                        <select id="tgt-platform" class="select-field" style="width: 100%;">
+                            <option value="Facebook">Facebook</option>
+                            <option value="Instagram">Instagram</option>
+                            <option value="Threads">Threads</option>
+                            <option value="X">X (Twitter)</option>
+                            <option value="Reddit">Reddit</option>
+                            <option value="TikTok">TikTok</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="tgt-reach">Est. Reach / Followers</label>
+                        <input type="text" id="tgt-reach" class="input-field" placeholder="e.g. 15.4K" required style="padding-left:1rem">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="tgt-status">Initial Status</label>
+                        <select id="tgt-status" class="select-field" style="width: 100%;">
+                            <option value="Active">Active</option>
+                            <option value="Contacted">Contacted</option>
+                            <option value="DND">Do Not Disturb (DND)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="tgt-bio">Target Bio Details</label>
+                    <textarea id="tgt-bio" class="textarea-field" placeholder="Describe the activist's focus, legal background, or report area..." style="min-height:80px"></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancel-add-target-btn">Cancel</button>
+                    <button type="submit" class="btn">Register Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL WINDOW: View Profile details and edit bio/status -->
+    <div class="modal-overlay" id="view-target-modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="view-tgt-name">Profile Details</h3>
+                <button class="close-modal-btn" id="close-view-target-modal">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+                </button>
+            </div>
+            <div>
+                <p style="margin-bottom: 0.5rem; color: var(--text-muted);">
+                    Handle: <strong id="view-tgt-username" style="color: #fff"></strong>
+                </p>
+                <div style="display: flex; gap: 0.5rem; margin-bottom: 1.5rem;">
+                    <span class="role-badge" id="view-tgt-role"></span>
+                    <span class="platform-tag" id="view-tgt-platform"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Profile Description</label>
+                    <div id="view-tgt-bio" style="background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); padding: 1rem; border-radius: 12px; font-size: 0.9rem; line-height: 1.5; min-height: 80px; color: var(--text-main);"></div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label" for="view-tgt-status-select">Outreach Status</label>
+                        <select id="view-tgt-status-select" class="select-field" style="width: 100%;">
+                            <option value="Active">Active</option>
+                            <option value="Contacted">Contacted</option>
+                            <option value="DND">Do Not Disturb (DND)</option>
+                        </select>
+                    </div>
+                    <div class="form-group" style="display: flex; align-items: flex-end;">
+                        <button class="btn btn-danger" id="delete-target-profile-btn" style="width: 100%;">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></svg>
+                            Delete Profile
+                        </button>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn" id="close-view-target-btn" style="width: 100%;">Done</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/targets-db.js"></script>
+    <script src="js/campaigns.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
