@@ -53,6 +53,23 @@ function initSettingsDB() {
     }
 }
 
+// Helper to construct platform profile URLs
+function getPlatformProfileUrl(platform, username) {
+    let cleanUsername = username.replace(/^[@/]+/, ''); // Remove leading @, /
+    if (cleanUsername.startsWith('u/')) {
+        cleanUsername = cleanUsername.substring(2);
+    }
+    switch (platform) {
+        case 'X': return `https://x.com/${cleanUsername}`;
+        case 'Reddit': return `https://reddit.com/user/${cleanUsername}`;
+        case 'Instagram': return `https://instagram.com/${cleanUsername}`;
+        case 'Facebook': return `https://facebook.com/${cleanUsername}`;
+        case 'Threads': return `https://threads.net/@${cleanUsername}`;
+        case 'TikTok': return `https://tiktok.com/@${cleanUsername}`;
+        default: return '#';
+    }
+}
+
 // ROUTER (Tab Switching)
 function setupRouter() {
     const navItems = document.querySelectorAll(".nav-item");
@@ -385,11 +402,14 @@ function renderTargetsTable() {
         if (t.status === "Contacted") statusBadgeClass = "contacted";
         else if (t.status === "DND") statusBadgeClass = "dnd";
 
+        const profileUrl = getPlatformProfileUrl(t.platform, t.username);
         tr.innerHTML = `
             <td>
                 <div class="user-identity">
                     <span class="user-name">${t.name}</span>
-                    <span class="user-username">${t.username}</span>
+                    <span class="user-username">
+                        <a href="${profileUrl}" target="_blank" style="color: inherit; text-decoration: underline; opacity: 0.8;" onclick="event.stopPropagation();">${t.username}</a>
+                    </span>
                 </div>
             </td>
             <td>
@@ -821,7 +841,10 @@ function openViewTargetModal(id) {
 
     // Load fields
     document.getElementById("view-tgt-name").innerText = t.name;
-    document.getElementById("view-tgt-username").innerText = t.username;
+    
+    const viewUsername = document.getElementById("view-tgt-username");
+    const profileUrl = getPlatformProfileUrl(t.platform, t.username);
+    viewUsername.innerHTML = `<a href="${profileUrl}" target="_blank" style="color: var(--cyan); text-decoration: underline;">${t.username}</a>`;
     
     const roleBadge = document.getElementById("view-tgt-role");
     roleBadge.innerText = t.role;
